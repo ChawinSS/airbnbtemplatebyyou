@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews by you Response Templates</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --divider: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green-soft: #dcfce7;
+      --green-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Three-column container separated by vertical divider lines */
+    .board {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .col {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Vertical divider lines on desktop */
+    .col + .col {
+      border-left: 1px solid var(--divider);
+    }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .col-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .col-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .col-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .col-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pronoun-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Inputs & Labels */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--divider);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    /* Output Textarea */
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid var(--divider);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      background: #f8fafc;
+      resize: vertical;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .copy-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--green-text);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .copy-status.show {
+      opacity: 1;
+    }
+
+    /* Responsive stacking on tablet/mobile */
+    @media (max-width: 900px) {
+      .board {
+        grid-template-columns: 1fr;
+      }
+
+      .col + .col {
+        border-left: none;
+        border-top: 1px solid var(--divider);
+      }
+
+      textarea {
+        min-height: 105px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      .col {
+        padding: 18px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Reviews by you Response Templates</h1>
+      <p class="subtitle">Enter the guest name in the matching column, click <strong>Activate Template</strong> (or press <strong>Enter</strong>), and copy your guest review response.</p>
+    </header>
+
+    <div class="board" id="board">
+      <!-- Columns rendered dynamically -->
+    </div>
+  </div>
+
+  <script>
+    const COLUMNS = [
+      {
+        id: "male",
+        title: "Male",
+        subtitle: "Single male guest",
+        pronoun: "He",
+        icon: "👤",
+        placeholder: "e.g. Maximilian",
+        template: (name) =>
+          name
+            ? `${name} is a great guest. He will always be welcome back anytime.`
+            : `He is a great guest. He will always be welcome back anytime.`
+      },
+      {
+        id: "female",
+        title: "Female",
+        subtitle: "Single female guest",
+        pronoun: "She",
+        icon: "👤",
+        placeholder: "e.g. Vanessa",
+        template: (name) =>
+          name
+            ? `${name} is a great guest. She will always be welcome back anytime.`
+            : `She is a great guest. She will always be welcome back anytime.`
+      },
+      {
+        id: "group",
+        title: "Group of Two",
+        subtitle: "Couple or two guests",
+        pronoun: "They",
+        icon: "👥",
+        placeholder: "e.g. Alex & Sam",
+        template: (name) =>
+          name
+            ? `${name} are great guests. They will always be welcome back anytime.`
+            : `They are great guests. They will always be welcome back anytime.`
+      }
+    ];
+
+    const boardEl = document.getElementById("board");
+
+    function renderColumns() {
+      boardEl.innerHTML = COLUMNS.map(col => `
+        <section class="col" data-col="${col.id}">
+          <div class="col-header">
+            <div class="col-header-left">
+              <div class="col-icon" aria-hidden="true">${col.icon}</div>
+              <div>
+                <h2 class="col-title">${col.title}</h2>
+                <p class="col-sub">${col.subtitle}</p>
+              </div>
+            </div>
+            <span class="pronoun-badge">${col.pronoun}</span>
+          </div>
+
+          <div>
+            <label class="field-label" for="name-${col.id}">Guest Name</label>
+            <input
+              type="text"
+              id="name-${col.id}"
+              placeholder="${col.placeholder}"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn-primary" data-action="generate" data-col="${col.id}">
+              Activate Template
+            </button>
+          </div>
+
+          <div>
+            <label class="field-label" for="output-${col.id}">Ready-to-Copy Review</label>
+            <textarea
+              id="output-${col.id}"
+              placeholder="Click 'Activate Template' to generate the review..."
+            ></textarea>
+          </div>
+
+          <div class="copy-row">
+            <div class="btn-group">
+              <button type="button" class="btn-secondary" data-action="copy" data-col="${col.id}">
+                Copy Response
+              </button>
+              <button type="button" class="btn-secondary" data-action="clear" data-col="${col.id}">
+                Clear
+              </button>
+            </div>
+            <span class="copy-status" id="status-${col.id}">Copied!</span>
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function generateResponse(colId) {
+      const col = COLUMNS.find(c => c.id === colId);
+      if (!col) return;
+
+      const nameInput = document.getElementById(`name-${colId}`);
+      const outputEl = document.getElementById(`output-${colId}`);
+      const guestName = nameInput.value.trim();
+
+      outputEl.value = col.template(guestName);
+    }
+
+    function clearColumn(colId) {
+      document.getElementById(`name-${colId}`).value = "";
+      document.getElementById(`output-${colId}`).value = "";
+    }
+
+    function copyColumnResponse(colId) {
+      const outputEl = document.getElementById(`output-${colId}`);
+      const statusEl = document.getElementById(`status-${colId}`);
+      if (!outputEl.value.trim()) {
+        return;
+      }
+
+      outputEl.select();
+      outputEl.setSelectionRange(0, outputEl.value.length);
+      try {
+        document.execCommand("copy");
+        statusEl.textContent = "Copied!";
+        statusEl.classList.add("show");
+        setTimeout(() => statusEl.classList.remove("show"), 2000);
+      } catch (err) {
+        statusEl.textContent = "Copy failed";
+        statusEl.classList.add("show");
+        setTimeout(() => {
+          statusEl.classList.remove("show");
+          statusEl.textContent = "Copied!";
+        }, 2000);
+      }
+    }
+
+    // Event delegation for button actions
+    boardEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.getAttribute("data-action");
+      const colId = btn.getAttribute("data-col");
+
+      if (action === "generate") generateResponse(colId);
+      if (action === "clear") clearColumn(colId);
+      if (action === "copy") copyColumnResponse(colId);
+    });
+
+    // Allow pressing Enter inside a guest name input to activate the template
+    boardEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.matches('input[type="text"]')) {
+        const colId = e.target.id.replace("name-", "");
+        generateResponse(colId);
+      }
+    });
+
+    renderColumns();
+  </script>
+</body>
+</html>
